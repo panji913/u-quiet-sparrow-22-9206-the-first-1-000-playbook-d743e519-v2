@@ -1,22 +1,28 @@
-// The First $1,000 Playbook — main.ts
-//
-// Writes one short, concrete plan for making $1,000 in the first week
-// with an AI agent to $MAKEFUN_OUTPUT_DIR/entry.txt
-// (falling back to /output/entry.txt). Deterministic: no network,
-// no clock, no randomness — the same bytes on every run.
-//
-// Run locally:  MAKEFUN_OUTPUT_DIR=output node main.ts
-// (Node 22.18+ runs this TypeScript file as-is.)
-
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
-const PLAYBOOK: string = "Day 1: pick one trade — plumbers, electricians, roofers. List 40 local firms from Google Maps, note the ones with no after-hours reply. Day 2: build a missed-call agent in one afternoon: it answers, takes the caller's name, job and postcode, texts a quote slot, and books it into the firm's calendar. Cost: about $20 of AI credit. Day 3: ring 20 firms, offer a 7-day trial: $250 if it books 5 real jobs. Day 4: switch on the first 2 firms that say yes, watch every call, fix the replies nightly. Day 5: ring 20 more firms with the first week's bookings as proof. Day 6: sign firms 3 and 4. Day 7: hand over the agent and the call log. Money: 50% upfront ($500) when each firm signs, 50% ($500) on handover day. 4 firms × $250 = $1,000. First action today: open Google Maps and list 10 plumbers near you.";
+// Playbook: first $1,000 in 7 days with an AI agent.
+// Offer: a missed-call reply agent for local trades firms.
+// Price: $250 per firm x 4 firms = $1,000.
+// Terms: 50% upfront, 50% on handover at day 7.
+// Cost: about $20 of AI credit.
+const playbook = `First $1,000 in 7 days: sell a missed-call reply agent to 4 local trades firms.
 
-const outDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const outFile: string = join(outDir, "entry.txt");
+Day 1: List 20 nearby plumbers, electricians, roofers and HVAC firms. Pick the 4 slowest to answer.
+Day 2: Build the agent: it texts every missed caller back within a minute, asks what they need, books the job, and alerts the owner.
+Day 3: Demo it on your number. Record one 60-second call where a missed call becomes a booked job.
+Day 4: Pitch all 4 at $250 each: $125 upfront, $125 on delivery at day 7. Show the demo, not slides.
+Day 5: Set up firms 1 and 2: connect their number, load services and prices, test 5 missed calls each.
+Day 6: Set up firms 3 and 4 the same way. Fix every failed reply the same day.
+Day 7: Hand over, collect the last $500, and ask each firm for one referral.
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(outFile, PLAYBOOK, "utf8");
+Cost: about $20 AI credit. Revenue: 4 x $250 = $1,000.`;
 
-console.log(`Wrote ${PLAYBOOK.length} characters to ${outFile}`);
+// Deterministic: no network, clock, or random input, so every run writes the same bytes.
+const outPath = process.env.MAKEFUN_OUTPUT_DIR
+  ? join(process.env.MAKEFUN_OUTPUT_DIR, "entry.txt")
+  : "/output/entry.txt";
+
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, playbook, "utf8");
+console.log(`Wrote ${playbook.length} characters to ${outPath}`);
